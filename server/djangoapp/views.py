@@ -63,3 +63,45 @@ def login_user(request):
 # Create a `add_review` view to submit a review
 # def add_review(request):
 # ...
+
+def logout_request(request):
+    from django.contrib.auth import logout
+    username = request.user.username
+    logout(request)
+    return JsonResponse({
+        "userName": username,
+        "status": "Logged out"
+    })
+
+@csrf_exempt
+def registration(request):
+    from django.contrib.auth.models import User
+    from django.contrib.auth.password_validation import validate_password
+    from django.core.exceptions import ValidationError
+    from django.db import IntegrityError
+
+    if request.method != "POST":
+        return JsonResponse({"status": "Method not allowed"}, status=405)
+
+    try:
+        data = json.loads(request.body)
+        username = data["userName"]
+        password = data["password"]
+
+        user = User(
+            username=username,
+            first_name=data["firstName"],
+            last_name=data["lastName"],
+            email=data["email"]
+        )
+
+        validate_password(password, user)
+        user.set_password(password)
+        user.save()
+
+        return JsonResponse({"status": "Registered"})
+
+    except IntegrityError:
+        return JsonResponse({"status": "User already exists"}, status=400)
+    except (ValidationError, KeyError, ValueError):
+        return JsonResponse({"status": "Invalid registration data"}, status=400)
