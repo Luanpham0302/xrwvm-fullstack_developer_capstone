@@ -52,6 +52,7 @@ const PostReview = () => {
       method: "POST",
       headers: {
           "Content-Type": "application/json",
+          "X-CSRFToken": document.cookie.match(/(?:^|; )csrftoken=([^;]*)/)?.[1] || "",
       },
       body: jsoninput,
   });

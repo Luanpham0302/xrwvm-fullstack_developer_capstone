@@ -6,6 +6,11 @@ from . import views
 
 app_name = 'djangoapp'
 urlpatterns = [
+    path("reviews/dealer/<int:dealer_id>", views.get_dealer_reviews),
+    path("add_review", views.add_review),
+    path("get_dealers", views.get_dealerships),
+    path("get_dealers/<str:state>", views.get_dealerships),
+    path("dealer/<int:dealer_id>", views.get_dealer_details),
     path("get_cars", views.get_cars, name="get_cars"),
     path("register", views.registration, name="register"),
     path("logout", views.logout_request, name="logout"),

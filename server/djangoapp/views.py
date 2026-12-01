@@ -129,3 +129,85 @@ def get_cars(request):
         "CarMakes": makes,
         "CarModels": cars
     })
+
+from .restapis import get_request
+
+
+def get_dealerships(request, state="All"):
+    try:
+        endpoint = "fetchDealers"
+
+        if state != "All":
+            endpoint += "/" + state
+
+        dealers = get_request(endpoint)
+
+        return JsonResponse({
+            "status": 200,
+            "dealers": dealers
+        })
+    except Exception:
+        logger.exception("Failed to fetch dealerships")
+        return JsonResponse({"status": 502}, status=502)
+
+
+def get_dealer_details(request, dealer_id):
+    try:
+        dealer = get_request(f"fetchDealer/{dealer_id}")
+
+        return JsonResponse({
+            "status": 200,
+            "dealer": dealer
+        })
+    except Exception:
+        logger.exception("Failed to fetch dealer details")
+        return JsonResponse({"status": 502}, status=502)
+
+from .restapis import analyze_review_sentiments, post_review
+from django.views.decorators.http import require_POST
+from django.views.decorators.csrf import ensure_csrf_cookie
+
+
+def get_dealer_reviews(request, dealer_id):
+    try:
+        reviews = get_request(f"fetchReviews/dealer/{dealer_id}")
+
+        for review in reviews:
+            result = analyze_review_sentiments(review["review"])
+            review["sentiment"] = result["sentiment"]
+
+        return JsonResponse({
+            "status": 200,
+            "reviews": reviews
+        })
+
+    except Exception:
+        logger.exception("Failed to fetch reviews")
+        return JsonResponse({"status": 502}, status=502)
+
+
+@require_POST
+def add_review(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"status": 401}, status=401)
+
+    try:
+        data = json.loads(request.body)
+        data["name"] = (
+            request.user.get_full_name()
+            or request.user.username
+        )
+
+        review = post_review(data)
+
+        return JsonResponse({
+            "status": 200,
+            "review": review
+        })
+
+    except Exception:
+        logger.exception("Failed to add review")
+        return JsonResponse({"status": 502}, status=502)
+
+
+get_dealer_details = ensure_csrf_cookie(get_dealer_details)
