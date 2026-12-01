@@ -136,3 +136,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 STATICFILES_DIRS = [BASE_DIR / 'frontend' / 'static', BASE_DIR / 'frontend' / 'build' / 'static']
 
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://phamluanpvl-8001.theianext-1-labs-prod-misc-tools-us-east-0.proxy.cognitiveclass.ai",
+]
