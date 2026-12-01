@@ -6,6 +6,7 @@ from . import views
 
 app_name = 'djangoapp'
 urlpatterns = [
+    path("get_cars", views.get_cars, name="get_cars"),
     path("register", views.registration, name="register"),
     path("logout", views.logout_request, name="logout"),
     # # path for registration

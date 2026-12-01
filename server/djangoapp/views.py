@@ -105,3 +105,27 @@ def registration(request):
         return JsonResponse({"status": "User already exists"}, status=400)
     except (ValidationError, KeyError, ValueError):
         return JsonResponse({"status": "Invalid registration data"}, status=400)
+
+def get_cars(request):
+    from .models import CarMake, CarModel
+
+    makes = [
+        {"CarMake": make.name}
+        for make in CarMake.objects.all()
+    ]
+
+    cars = [
+        {
+            "CarMake": car.car_make.name,
+            "CarModel": car.name,
+            "CarType": car.type,
+            "CarYear": car.year
+        }
+        for car in CarModel.objects.select_related("car_make").all()
+    ]
+
+    return JsonResponse({
+        "status": 200,
+        "CarMakes": makes,
+        "CarModels": cars
+    })

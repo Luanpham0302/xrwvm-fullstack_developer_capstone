@@ -1,0 +1,116 @@
+[
+{
+  "model": "djangoapp.carmake",
+  "pk": 1,
+  "fields": {
+    "name": "Toyota",
+    "description": "Japanese automobile manufacturer"
+  }
+},
+{
+  "model": "djangoapp.carmake",
+  "pk": 2,
+  "fields": {
+    "name": "Honda",
+    "description": "Japanese vehicle manufacturer"
+  }
+},
+{
+  "model": "djangoapp.carmake",
+  "pk": 3,
+  "fields": {
+    "name": "Ford",
+    "description": "American automobile manufacturer"
+  }
+},
+{
+  "model": "djangoapp.carmodel",
+  "pk": 1,
+  "fields": {
+    "car_make": 1,
+    "name": "Camry",
+    "type": "sedan",
+    "year": 2022
+  }
+},
+{
+  "model": "djangoapp.carmodel",
+  "pk": 2,
+  "fields": {
+    "car_make": 1,
+    "name": "Corolla",
+    "type": "sedan",
+    "year": 2023
+  }
+},
+{
+  "model": "djangoapp.carmodel",
+  "pk": 3,
+  "fields": {
+    "car_make": 1,
+    "name": "RAV4",
+    "type": "suv",
+    "year": 2023
+  }
+},
+{
+  "model": "djangoapp.carmodel",
+  "pk": 4,
+  "fields": {
+    "car_make": 2,
+    "name": "Civic",
+    "type": "sedan",
+    "year": 2022
+  }
+},
+{
+  "model": "djangoapp.carmodel",
+  "pk": 5,
+  "fields": {
+    "car_make": 2,
+    "name": "Accord",
+    "type": "sedan",
+    "year": 2023
+  }
+},
+{
+  "model": "djangoapp.carmodel",
+  "pk": 6,
+  "fields": {
+    "car_make": 2,
+    "name": "CR-V",
+    "type": "suv",
+    "year": 2023
+  }
+},
+{
+  "model": "djangoapp.carmodel",
+  "pk": 7,
+  "fields": {
+    "car_make": 3,
+    "name": "Mustang",
+    "type": "coupe",
+    "year": 2022
+  }
+},
+{
+  "model": "djangoapp.carmodel",
+  "pk": 8,
+  "fields": {
+    "car_make": 3,
+    "name": "Explorer",
+    "type": "suv",
+    "year": 2023
+  }
+},
+{
+  "model": "djangoapp.carmodel",
+  "pk": 9,
+  "fields": {
+    "car_make": 3,
+    "name": "F-150",
+    "type": "truck",
+    "year": 2023
+  }
+}
+]
